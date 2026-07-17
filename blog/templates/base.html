@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <title> Menstrual Help Toolkit</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous"> 
+    </head>
+    
+    <body>
+        <style>
+            body {
+            font-family: "Garamond", serif;
+            font-size: 20px;
+            background-color: #fdfdfd;
+        }
+        .shadow {
+            box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.1);
+        }
+        .btn-dark {
+            color: #fff;
+            background-color: #5a8a60;
+            border-color: #5a8a60;
+        }
+        .btn-light{
+            color:#fff;
+            background-color: hsl(113, 34%, 69%);
+            border-color:#9aca94;
+        }
+        .btn-secondary{
+            color:#fff;
+            background-color: #76a570;
+            border-color:#76a570;
+        }
+        .masthead {
+            background: #5a8a60;
+            height: auto;
+            padding-bottom: 30px;
+            box-shadow: 0 16px 48px #E3E7EB;
+            padding-top: 40px;
+        }
+        .pt{
+            padding-top: 20px;
+        }
+        .collapse {
+            &:not(.show) {
+            display: none;
+            }
+        }
+        
+    </style>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow" id="mainNav">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'home' %}">The Menstrual Toolkit</a>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+                    aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item text-black">
+                            <a class="nav-link text-black font-weight-bold" href="about">About</a>
+                        </li>
+                        <li class="nav-item text-black">
+                            <a class="nav-link text-black font-weight-bold" href="submit">Submit resources</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        {% block content %}
+        <!-- Content Goes here -->
+        {% endblock content %}
+        <!-- Footer -->
+        <footer class="py-3 bg-grey">
+            <p class="m-0 text-dark text-center ">The Menstrual Toolkit &copy;</p>
+        </footer>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

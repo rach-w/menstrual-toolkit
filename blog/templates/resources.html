@@ -1,0 +1,82 @@
+{%extends "base.html"%}
+{% block content %}
+<style>
+    body {
+        font-family: "Garamond", serif;
+        font-size: 20px;
+        background-color: #fdfdfd;
+    }
+
+    .head_text {
+        color: white;
+    }
+
+    .card {
+        box-shadow: 0 16px 48px #E3E7EB;
+    }
+    
+</style>
+<script>
+    const collapseElementList = document.querySelectorAll('.collapse')
+    const collapseList = [...collapseElementList].map(collapseEl => new bootstrap.Collapse(collapseEl))
+</script>
+<header class="masthead">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class=" col-md-8 col-md-10 mx-auto">
+                <div class="site-heading">
+                    <p class="text-light">Local Resources &nbsp
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="pt">
+</div>
+<div class="row justify-content-center">
+    <div class="col-sm-6">
+    <form class="d-flex" role="search" method="POST" action="{% url 'search-view' %}">
+            {% csrf_token %}
+            <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            name="search_query"
+            required aria-label="Search"
+            >
+            <button class="btn btn-outline-dark" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+{% if query %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+        <!-- Blog Entries Column -->
+            {% for post in posts %}
+            <div class="card mb-4 ">
+                <div class="card-body">
+                    <h2 class="card-title">{{ post.organization }}</h2>
+                    <p class="card-text text-muted h6">{{ post.city }} | {{ post.state}} | {{post.zipcode}} </p>
+                    <button class="btn btn-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample{{forloop.counter}}" aria-expanded="true" aria-controls="collapseExample">
+                        More info
+                      </button>
+                    <div class="collapse" id="collapseExample{{forloop.counter}}">
+                        <div class="card card-text">
+                            {{post.description}}
+                        </div>
+                    </div>
+                    <a href={{post.website}} class="btn btn-light">Website</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% else %}
+    <p class="text-center">Enter your city, state or zipcode to search for resources near you</p>
+            
+{% endif %}
+{%endblock%}

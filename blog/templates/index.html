@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        font-family: "Garamond", serif;
+        font-size: 20px;
+        background-color: #fdfdfd;
+    }
+    
+    .head_text {
+        color: white;
+    }
+
+    .card {
+        box-shadow: 0 16px 48px #E3E7EB;
+    }
+    
+</style>
+
+<header class="masthead">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class=" col-md-8 col-md-10 mx-auto">
+                <div class="site-heading">
+                    <p class="text-light">Let's end period poverty together &nbsp
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="pt"></div>
+<div class="container">
+    <div class="row">
+        <!-- Blog Entries Column -->
+        <div class="col-sm-6 mb-3 mb-sm-0">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Get Access</h5>
+                <p class="card-text">You aren't alone: get connected to the products you need</p>
+                <a href="resources" class="btn btn-dark"> &xrarr; </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Advocate</h5>
+                <p class="card-text">Check the status of legislation and other initiatives in your state</p>
+                <a href="advocate" class="btn btn-dark"> &xrarr; </a>
+              </div>
+            </div>
+          </div>
+        
+    </div>
+</div>
+{%endblock%}

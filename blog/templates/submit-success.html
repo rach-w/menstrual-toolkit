@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="masthead">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class=" col-md-8 col-md-10 mx-auto">
+                <div class="site-heading">
+                    <p class="text-light">Thank you!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="pt"></div>
+<div class="container">
+    <p class="text-center">
+        Your submission has been received and will be reviewed before it's added to the
+        <a href="{% url 'resources' %}">resource directory</a>.
+    </p>
+</div>
+{%endblock%}

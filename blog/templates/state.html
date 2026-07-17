@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="masthead">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class=" col-md-8 col-md-10 mx-auto">
+                <div class="site-heading"> 
+                    <p class="text-light" id="heading"> 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<body>
+    <div class="pt"></div>
+    <div class="container">
+    {% for leg_item in leg %}
+            <div class="card mb-4 ">
+                <div class="card-body">
+                    <h2 class="card-title">{{ leg_item.leg_topic }}</h2>
+                    <p class="card-text text-muted h6">{{ leg_item.progress}}| Bill #{{leg_item.billnum}}</p>
+                    <button class="btn btn-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapsedesc{{forloop.counter}}"aria-expanded="true" aria-controls="collapseExample">
+                        Description
+                      </button>
+                    <div class="collapse" id="collapsedesc{{forloop.counter}}">
+                        <div class="card card-text">
+                            {{leg_item.description}}
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapsesponsors{{forloop.counter}}"aria-expanded="true" aria-controls="collapseExample">
+                        Sponsors
+                      </button>
+                    <div class="collapse" id="collapsesponsors{{forloop.counter}}">
+                        <div class="card card-text">
+                            {{leg_item.sponsors}}
+                        </div>
+                    </div>
+                    <a href={{leg_item.website}} class="btn btn-light">Bill tracker</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+<script>
+    var state = window.location.pathname;
+    var stateAbbr = state.slice(-2);
+    
+    document.getElementById("heading").innerHTML = stateAbbr + " Legislation and Advocacy";
+    
+    
+</script>
+{%endblock%}
